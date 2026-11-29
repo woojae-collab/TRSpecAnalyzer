@@ -10,6 +10,12 @@ Version numbers are major.minor.patch:
 The version of a copy of the program is shown in the title of its main
 window and returned by `TRSpecAnalyzer.Version`.
 
+## Unreleased
+
+- Repository: the MATLAB program is now in the folder `matlab`
+  (`matlab/TRSpecAnalyzer.m`), as the Python version is in the folder
+  `python`. The program itself is unchanged.
+
 ## 1.1.0 (2026-11-26)
 
 Six new functions: conversion ΔA ↔ ΔT/T, subtraction of a solvent or

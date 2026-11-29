@@ -9,7 +9,7 @@ Raman and IR, or any other signal measured as a delay x wavelength matrix.
 Loading, corrections, fitting and decomposition are done in one program.
 It is available in two versions with the same functions:
 
-- **MATLAB**: a single file, `TRSpecAnalyzer.m`
+- **MATLAB**: a single file, [`matlab/TRSpecAnalyzer.m`](matlab/TRSpecAnalyzer.m)
 - **Python**: the folder [`python`](python); it runs without MATLAB
 
 ![Synthetic demo data set with its true spectra and populations](demo/demo_preview.png)
@@ -26,8 +26,8 @@ analysis should recover.*
 
 ## Getting started with the MATLAB version
 
-1. Download `TRSpecAnalyzer.m` (or clone this repository) and put it in a
-   folder on the MATLAB path.
+1. Download `matlab/TRSpecAnalyzer.m` (or clone this repository) and put it
+   in a folder on the MATLAB path.
 2. In MATLAB, run
 
    ```matlab
@@ -166,7 +166,7 @@ used.
 
 TRSpecAnalyzer는 시간분해 분광 데이터(TA, TR-PL, TR-Raman, TR-IR)를
 불러와 보정하고, 피팅과 분해 분석까지 한 프로그램에서 수행하는 MATLAB
-도구입니다. `TRSpecAnalyzer.m` 파일 하나만 있으면 되고, MATLAB R2020b
+도구입니다. `matlab` 폴더의 `TRSpecAnalyzer.m` 파일 하나만 있으면 되고, MATLAB R2020b
 이상에서 추가 toolbox 없이 실행됩니다. 자세한 사용법은
 [한국어 사용 설명서](docs/TRSpecAnalyzer_User_Manual_KO.pdf)를 보세요.
 
