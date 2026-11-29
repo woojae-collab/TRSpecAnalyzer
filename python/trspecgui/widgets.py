@@ -1068,10 +1068,77 @@ def textArea(lines=None):
     return t
 
 
+class _WaitBox(QtWidgets.QDialog):
+    """The box shown while work runs in a second thread: a line of text
+    and a progress bar (busy=True: a bar that only moves). Only the end
+    of the work closes it; Esc and the close button of the title bar
+    (which macOS shows anyway) are ignored until then."""
+
+    def __init__(self, parent, title, message, busy):
+        super().__init__(parent)
+        self.setWindowTitle(title)
+        self.setWindowModality(QtCore.Qt.WindowModality.ApplicationModal)
+        self.setWindowFlag(QtCore.Qt.WindowType.WindowCloseButtonHint,
+                           False)
+        self.setMinimumWidth(380)
+        lay = QtWidgets.QVBoxLayout(self)
+        self.lbl = QtWidgets.QLabel(message)
+        self.bar = QtWidgets.QProgressBar()
+        if busy:
+            self.bar.setRange(0, 0)
+        else:
+            self.bar.setRange(0, 1000)
+            self.bar.setValue(20)
+        lay.addWidget(self.lbl)
+        lay.addWidget(self.bar)
+        self.th = None
+
+    def _ended(self):
+        return self.th is None or self.th.isFinished()
+
+    def closeEvent(self, ev):
+        if self._ended():
+            super().closeEvent(ev)
+        else:
+            ev.ignore()
+
+    def reject(self):
+        if self._ended():
+            super().reject()
+
+
+def _waitFor(th, box, delay):
+    """Start the thread th and show box until th has ended. The box
+    runs its own modal event loop (QDialog.exec), which macOS ends
+    cleanly when the box is closed from the program; a box shown with
+    show() and closed with close() can stay on the screen there, as
+    can the wait that close() should end. A timer looks every 50 ms
+    whether the thread has ended; no message from the thread is needed
+    for that. delay (ms): the box only appears if the work takes
+    longer."""
+    box.th = th
+    tick = QtCore.QTimer(box)
+    tick.setInterval(50)
+
+    def look():
+        if th.isFinished():
+            box.done(0)
+
+    tick.timeout.connect(look)
+    th.start()
+    if delay > 0 and th.wait(delay):
+        return
+    tick.start()
+    box.exec()
+    tick.stop()
+    th.wait()
+
+
 def runBusy(app, parent, message, func):
     """Run func() while a 'please wait' box is shown; returns its
     result or raises its error. The work runs in a second thread so
-    that the windows stay alive. Headless: plain call."""
+    that the windows stay alive; the box appears when it takes longer
+    than 0.3 s. Headless: plain call."""
     if getattr(app, 'headless', False):
         return func()
     box = {}
@@ -1083,20 +1150,9 @@ def runBusy(app, parent, message, func):
             except BaseException as err:        # noqa: B036
                 box['err'] = err
 
-    dlg = QtWidgets.QProgressDialog(message, None, 0, 0, parent)
-    dlg.setWindowTitle('Please wait')
-    dlg.setWindowModality(QtCore.Qt.WindowModality.ApplicationModal)
-    dlg.setCancelButton(None)
-    dlg.setMinimumDuration(300)
-    dlg.setWindowFlag(QtCore.Qt.WindowType.WindowCloseButtonHint, False)
+    dlg = _WaitBox(parent, 'Please wait', message, True)
     th = Worker()
-    loop = QtCore.QEventLoop()
-    th.finished.connect(loop.quit)
-    th.start()
-    dlg.show()
-    loop.exec()
-    th.wait()
-    dlg.close()
+    _waitFor(th, dlg, 300)
     dlg.deleteLater()
     if 'err' in box:
         raise box['err']
@@ -1138,34 +1194,22 @@ def runProgress(app, parent, title, message, func, onStep=None):
             except BaseException as err:        # noqa: B036
                 box['err'] = err
 
-    dlg = QtWidgets.QProgressDialog(message, None, 0, 1000, parent)
-    dlg.setWindowTitle(title)
-    dlg.setWindowModality(QtCore.Qt.WindowModality.ApplicationModal)
-    dlg.setCancelButton(None)
-    dlg.setAutoClose(False)
-    dlg.setAutoReset(False)
-    dlg.setMinimumDuration(0)
-    dlg.setMinimumWidth(380)
-    dlg.setWindowFlag(QtCore.Qt.WindowType.WindowCloseButtonHint, False)
+    dlg = _WaitBox(parent, title, message, False)
 
     def show(fr, msg):
-        dlg.setValue(int(round(1000 * max(0.0, min(1.0, fr)))))
-        dlg.setLabelText(msg)
+        # the bar itself, not QProgressDialog.setValue: that one runs a
+        # pass of events of its own in a modal box, inside which the end
+        # of the thread could be handled and its wake-up lost (macOS)
+        dlg.bar.setValue(int(round(1000 * max(0.0, min(1.0, fr)))))
+        dlg.lbl.setText(msg)
         if onStep is not None:
             onStep(fr, msg)
 
     relay = _Relay(show)
     th = Worker()
     th.step.connect(relay.step, QtCore.Qt.ConnectionType.QueuedConnection)
-    loop = QtCore.QEventLoop()
-    th.finished.connect(loop.quit)
-    dlg.setValue(20)
-    dlg.show()
-    th.start()
-    loop.exec()
-    th.wait()
+    _waitFor(th, dlg, 0)
     QtCore.QCoreApplication.processEvents()     # reports still waiting
-    dlg.close()
     dlg.deleteLater()
     if 'err' in box:
         raise box['err']

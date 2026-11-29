@@ -237,7 +237,7 @@ classdef TRSpecAnalyzer < handle
     %   Author: Woojae Kim (written with Claude Code)
     %           ULS Lab, Department of Chemistry, Yonsei University
     %
-    %   Version 1.1.0 (2026-11-26). The number is the constant
+    %   Version 1.1.1 (2026-11-29). The number is the constant
     %   TRSpecAnalyzer.Version (major.minor.patch): it is shown in the
     %   title of the main window and written into saved sessions and
     %   Auto Analysis reports. Changes are listed in CHANGELOG.md.
@@ -251,8 +251,8 @@ classdef TRSpecAnalyzer < handle
         % files or the way the program is used), and its date. Shown in
         % the title of the main window; written into saved sessions
         % (meta.appVersion) and Auto Analysis reports.
-        Version     = '1.1.0';
-        VersionDate = '2026-11-26';
+        Version     = '1.1.1';
+        VersionDate = '2026-11-29';
     end
     
     properties (Access = public)

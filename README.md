@@ -47,8 +47,11 @@ analysis should recover.*
    in `demo`.)
 2. Install Python 3.13 from [python.org](https://www.python.org/downloads/).
 3. Windows: double-click `install_windows.bat` once, then start the program
-   with `run_windows.bat`. macOS: `install_mac.command` once, then
-   `run_mac.command` (the two macOS files have not been tried on a Mac yet).
+   with `run_windows.bat`. macOS: install once from Terminal with
+   `bash install_mac.command` (macOS does not open downloaded `.command`
+   files with a double click), then start the program with
+   `run_mac.command`. [`python/README.txt`](python/README.txt) has the
+   steps.
 
 [`python/README.txt`](python/README.txt)
 ([한국어](python/README_KO.txt)) has the details: updating, the mouse

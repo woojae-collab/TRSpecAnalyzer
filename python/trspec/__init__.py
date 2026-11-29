@@ -27,4 +27,4 @@ from .bandpos import (lm_fit, lognorm_shape, band_axis, band_parabola,
                       band_position, band_model_curve, band_shift_start,
                       fit_band_shift)
 
-__version__ = '1.1.0'      # follows the MATLAB program it is a port of
+__version__ = '1.1.1'      # follows the MATLAB program it is a port of

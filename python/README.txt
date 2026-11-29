@@ -1,10 +1,10 @@
-TRSpecAnalyzer - Python version 1.1.0
+TRSpecAnalyzer - Python version 1.1.1
 =====================================
 
 The Python version of the MATLAB program TRSpecAnalyzer, for the analysis
 of time-resolved spectroscopy data (TA, TR-PL, TR-Raman, TR-IR). It runs
-without MATLAB. Version 1.1.0 has every window of the MATLAB program
-v1.1.0 and calculates in the same way; the version number is that of the
+without MATLAB. Version 1.1.1 has every window of the MATLAB program
+v1.1.1 and calculates in the same way; the version number is that of the
 MATLAB program whose functions it has. The user manual of the MATLAB
 program describes the windows of this version as well.
 
@@ -64,28 +64,31 @@ program describes the windows of this version as well.
 
   macOS
   1. Install Python 3.13 for macOS from https://www.python.org/downloads/
-  2. Double-click install_mac.command. A Terminal window opens; the file
-     makes the folder .venv inside this folder and downloads the four
-     packages into it (internet, a few minutes, about 500 MB).
+  2. Install from Terminal (Spotlight: "Terminal"): type "bash " (with
+     the blank), drag the file install_mac.command from this folder into
+     the Terminal window and press Return. It makes the folder .venv
+     inside this folder and downloads the four packages into it
+     (internet, a few minutes, about 500 MB).
   3. Double-click run_mac.command. The Terminal window that opens with
      the program shows its messages; close it after the program.
 
-  The first time, macOS may refuse to open a .command file that came
-  from the internet. Then either
-    - open System Settings > Privacy & Security, scroll down and press
-      "Open Anyway" for that file (on macOS 14 and earlier a right click
-      on the file > "Open" does it too), or
-    - use Terminal: type "cd " (with the blank), drag this folder into
-      the Terminal window, press Return, then type
-          bash install_mac.command
-      and, to start the program,
-          bash run_mac.command
+  Why Terminal for step 2: macOS does not open .command files that came
+  from the internet with a double click. It may even say that the file
+  will damage the Mac and offer to move it to the Trash; do not move it.
+  The two files are plain shell scripts (TextEdit shows them).
+  install_mac.command takes the download mark of macOS off the files of
+  this folder, so that run_mac.command opens with a double click after
+  the installation.
+  The mark can also be taken off by hand: in Terminal type
+          xattr -dr com.apple.quarantine 
+  (with a blank at the end), drag this folder into the Terminal window
+  and press Return. After that, both files open with a double click.
   If it says that the file could not be executed because you do not have
   appropriate access privileges: in Terminal, in this folder,
           chmod +x install_mac.command run_mac.command
 
-  The two macOS files were tried on Linux only (it has the same shell);
-  they have not been run on a Mac.
+  The folder .venv does not show in the Finder: macOS hides names that
+  begin with a dot (Command + Shift + . shows them).
 
 
 3. First steps with the demo data
@@ -310,10 +313,11 @@ program describes the windows of this version as well.
     more from the same corrected data.
   - The walkthroughs of demo\README_demo.txt give the numbers written
     there (section 3).
-  - It was used on Windows by the author while it was built.
-  - Not checked: macOS and Linux desktops (the program was only run
-    on Linux without a screen, for the tests), and with them the two
-    files for macOS.
+  - It was used on Windows by the author while it was built, and on
+    macOS 27.2 for version 1.1.1 (installation as in section 2 and with
+    the mark taken off by hand, start, Auto Analysis, Global Analysis).
+  - Not checked: Linux desktops (the program was only run on Linux
+    without a screen, for the tests).
 
 
 9. If something goes wrong; removing; other systems; folders
@@ -333,6 +337,18 @@ program describes the windows of this version as well.
 
 10. History
 -----------
+  1.1.1  (2026-11-29)
+     - The box with the progress bar of Auto Analysis stayed on the
+       screen on macOS after the run ("Done.", 100 %), and the results
+       appeared only when it was closed by hand. Now it closes itself
+       at the end of the work. The "Please wait" boxes of the other
+       windows are shown the same way and were changed with it.
+       (Windows: no visible change.)
+     - install_mac.command takes the download mark of macOS off the
+       files of this folder; section 2 gives the steps that work on
+       macOS 27.
+     The calculations are unchanged: results are the same as with
+     1.1.0.
   1.1.0  (2026-11-26)
      The new functions of the MATLAB program 1.1.0, calculated in
      the same way (CHANGELOG.md of the repository has the details):

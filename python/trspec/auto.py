@@ -1224,7 +1224,7 @@ def _sp(fmt, *args):
     return s
 
 
-def auto_report_lines(P, S=None, src='current data', version='1.1.0'):
+def auto_report_lines(P, S=None, src='current data', version='1.1.1'):
     """Text of the report of the automatic analysis (list of lines):
     corrections; with a summary S also the number of components, the
     chosen fit, oscillations and the list of things to check by eye."""

@@ -1,9 +1,9 @@
-﻿TRSpecAnalyzer - Python판 1.1.0
+﻿TRSpecAnalyzer - Python판 1.1.1
 ===============================
 
 MATLAB 프로그램 TRSpecAnalyzer의 Python판입니다. 시간분해 분광 데이터
 (TA, TR-PL, TR-Raman, TR-IR)를 분석하며 MATLAB 없이 실행됩니다.
-1.1.0은 MATLAB판 v1.1.0의 창을 모두 갖추고 있고 계산 방식도 같습니다.
+1.1.1은 MATLAB판 v1.1.1의 창을 모두 갖추고 있고 계산 방식도 같습니다.
 버전 번호는 "기능이 같은 MATLAB판의 번호"입니다. 창의 사용법은 MATLAB판
 사용 설명서를 그대로 보시면 됩니다.
 
@@ -64,29 +64,29 @@ MATLAB 프로그램 TRSpecAnalyzer의 Python판입니다. 시간분해 분광 �
 [macOS]
 (1) https://www.python.org/downloads/ 에서 macOS용 Python 3.13을 받아 설치합니다.
 
-(2) 이 폴더의 install_mac.command 를 더블클릭
-    터미널 창이 열리고, 이 폴더 안에 .venv 폴더를 만들어 패키지 네 가지를
-    받습니다 (인터넷 필요, 몇 분, 약 500 MB).
+(2) 터미널에서 설치합니다 (Spotlight에서 "터미널").
+    "bash " (뒤에 한 칸)를 입력하고, 이 폴더의 install_mac.command 파일을
+    터미널 창으로 끌어다 놓은 뒤 Return을 누릅니다. 이 폴더 안에 .venv 폴더를
+    만들어 패키지 네 가지를 받습니다 (인터넷 필요, 몇 분, 약 500 MB).
 
 (3) run_mac.command 를 더블클릭하면 프로그램이 뜹니다.
     함께 열리는 터미널 창은 프로그램의 메시지를 보여 줍니다. 프로그램을 닫은 뒤에
     닫으면 됩니다.
 
-처음에는 macOS가 인터넷에서 받은 .command 파일을 열지 않겠다고 할 수 있습니다.
-그럴 때는 둘 중 하나로 하세요.
-  - 시스템 설정 > 개인정보 보호 및 보안에서 아래로 내려가, 그 파일에 대한
-    "그래도 열기"를 누릅니다 (macOS 14 이하에서는 파일을 오른쪽 클릭 > "열기"도
-    됩니다).
-  - 터미널에서: "cd " (뒤에 한 칸)를 입력하고 이 폴더를 터미널 창으로 끌어다
-    놓은 뒤 Return, 그다음
-        bash install_mac.command
-    실행할 때는
-        bash run_mac.command
+(2)를 터미널에서 하는 이유: macOS는 인터넷에서 받은 .command 파일을 더블클릭으로
+열지 않습니다. "Mac에 손상을 입힐 수 있다"며 휴지통으로 옮기라고 할 수도 있는데,
+옮기지 마세요. 두 파일은 평범한 셸 스크립트입니다 (텍스트 편집기로 볼 수 있습니다).
+install_mac.command 는 이 폴더 파일들에 붙은 macOS의 "다운로드 표시"를 지우므로,
+설치 뒤에는 run_mac.command 를 더블클릭으로 열 수 있습니다.
+이 표시는 직접 지울 수도 있습니다: 터미널에
+        xattr -dr com.apple.quarantine 
+(끝에 한 칸)을 입력하고 이 폴더를 터미널 창으로 끌어다 놓은 뒤 Return.
+그 뒤로는 두 파일 모두 더블클릭으로 열립니다.
 "적절한 접근 권한이 없어서 실행할 수 없다"고 나오면 터미널에서 이 폴더로 이동해
         chmod +x install_mac.command run_mac.command
 
-macOS용 두 파일은 Linux에서만 돌려 보았습니다 (같은 셸을 씁니다). Mac에서는
-실행해 보지 못했습니다.
+.venv 폴더는 Finder에 보이지 않습니다. macOS는 점(.)으로 시작하는 이름을
+숨깁니다 (Command + Shift + . 을 누르면 보입니다).
 
 
 3. 처음 해 볼 것 (데모 데이터)
@@ -263,9 +263,11 @@ Time-resolved emission 데모 (Signal = Intensity로 불러옵니다. README_dem
   Time-frequency의 맵은 12자리 이상, Auto Analysis의 피팅 표는 같은 보정
   데이터에서 6자리 이상 같습니다.
 - demo\README_demo.txt 의 순서를 따라 하면 거기 적힌 숫자가 나옵니다 (3번).
-- 만드는 동안 저자가 Windows에서 써 보았습니다.
-- 확인하지 않은 것: macOS와 Linux의 화면 (Linux에서 검사용으로 화면 없이만
-  돌렸습니다), 그리고 macOS용 두 파일.
+- 만드는 동안 저자가 Windows에서 써 보았고, 1.1.1에서는 macOS 27.2에서도
+  써 보았습니다 ((2)처럼 터미널에서 한 설치와 다운로드 표시를 직접 지운 설치,
+  실행, Auto Analysis, Global Analysis).
+- 확인하지 않은 것: Linux의 화면 (Linux에서 검사용으로 화면 없이만
+  돌렸습니다).
 
 
 9. 문제가 생기면 / 지우기 / 다른 운영체제 / 폴더 구성
@@ -283,6 +285,14 @@ Time-resolved emission 데모 (Signal = Intensity로 불러옵니다. README_dem
 
 10. 변경 기록
 -------------
+1.1.1  (2026-11-29)
+   - macOS에서 Auto Analysis의 진행 막대 창이 실행이 끝난 뒤에도("Done.", 100 %)
+     남아 있고, 직접 닫아야 결과가 나왔습니다. 이제 작업이 끝나면 저절로
+     닫힙니다. 다른 창의 "Please wait" 창도 같은 방식으로 띄우고 있어 함께
+     고쳤습니다. (Windows: 눈에 보이는 변화 없음)
+   - install_mac.command 가 이 폴더 파일들의 macOS "다운로드 표시"를 지웁니다.
+     2번에 macOS 27에서 되는 순서를 적었습니다.
+   계산은 바뀌지 않았습니다. 결과는 1.1.0과 같습니다.
 1.1.0  (2026-11-26)
    MATLAB판 1.1.0의 새 기능들을 같은 계산 방식으로 넣었습니다
    (자세한 내용은 저장소의 CHANGELOG.md).

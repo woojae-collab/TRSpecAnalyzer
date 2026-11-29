@@ -10,11 +10,31 @@ Version numbers are major.minor.patch:
 The version of a copy of the program is shown in the title of its main
 window and returned by `TRSpecAnalyzer.Version`.
 
-## Unreleased
+## 1.1.1 (2026-11-29)
 
+Fixes for the Python version on macOS, and the MATLAB program moved into
+a folder of its own. No calculation is changed: results are the same as
+with 1.1.0. The MATLAB program differs from 1.1.0 only in its version
+number and date.
+
+- Python version, macOS: the box with the progress bar of Auto Analysis
+  stayed on the screen after the run ("Done.", 100 %), and the results
+  appeared only after it was closed by hand. The boxes are now shown and
+  closed in the way macOS expects, and every box closes itself at the
+  end of the work. The "Please wait" boxes of the other analysis windows
+  are shown the same way and were changed with it. On Windows nothing
+  changes that can be seen.
+- Python version, macOS installation: `install_mac.command` takes the
+  download mark of macOS (quarantine) off the files of its folder, so
+  that `run_mac.command` opens with a double click after the
+  installation. The installation is started from Terminal
+  (`bash install_mac.command`), because macOS does not open downloaded
+  `.command` files with a double click. `python/README.txt` gives the
+  steps and how to take the mark off by hand; both ways were tried on
+  macOS 27.
 - Repository: the MATLAB program is now in the folder `matlab`
   (`matlab/TRSpecAnalyzer.m`), as the Python version is in the folder
-  `python`. The program itself is unchanged.
+  `python`.
 
 ## 1.1.0 (2026-11-26)
 

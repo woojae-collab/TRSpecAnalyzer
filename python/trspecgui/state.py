@@ -13,9 +13,9 @@ import numpy as np
 
 from trspec.chirp import chirp_model, chirp_shift, interp_runs
 
-VERSION = '1.1.0'            # version of the MATLAB program this is a port of
-VERSION_DATE = '2026-11-26'
-PY_VERSION = '1.1.0'         # version of this Python edition
+VERSION = '1.1.1'            # version of the MATLAB program this is a port of
+VERSION_DATE = '2026-11-29'
+PY_VERSION = '1.1.1'         # version of this Python edition
 
 
 def read_matrix(path):

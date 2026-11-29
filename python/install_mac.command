@@ -1,11 +1,21 @@
 #!/bin/bash
 # TRSpecAnalyzer, Python version - installation on macOS.
-# Double-click this file (or, in Terminal:  bash install_mac.command).
+# In Terminal:  bash install_mac.command  (type "bash ", drag this file
+# into the window, press Return); a double click works once the files no
+# longer carry the download mark of macOS (README.txt, section 2).
 # It makes the folder .venv inside this folder and downloads numpy,
 # scipy, matplotlib and PySide6 into it. Nothing outside this folder is
 # changed.
 
 cd "$(dirname "$0")" || exit 1
+
+# Files that came with a download carry a mark (com.apple.quarantine)
+# with which macOS refuses to open them by a double click. The mark is
+# taken off the files of this folder, so that run_mac.command opens with
+# a double click from now on.
+if [ "$(uname)" = "Darwin" ]; then
+    xattr -dr com.apple.quarantine . 2>/dev/null || true
+fi
 
 finish() {          # $1 = exit code
     echo
